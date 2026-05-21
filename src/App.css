@@ -1,0 +1,518 @@
+/* App.css - 한국어 어휘 카드게임 스타일 정의 */
+
+:root {
+  --primary-blue: #3b82f6;
+  --primary-blue-light: #eff6ff;
+  --primary-blue-border: #93c5fd;
+  
+  --primary-green: #10b981;
+  --primary-green-light: #ecfdf5;
+  --primary-green-border: #6ee7b7;
+
+  --accent-color: #6366f1;
+  --bg-gradient-start: #f8fafc;
+  --bg-gradient-end: #f1f5f9;
+  
+  --font-title: 'Outfit', 'Noto Sans KR', system-ui, sans-serif;
+  --font-body: 'Noto Sans KR', system-ui, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* 컨테이너 */
+.app-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* 공통 헤더 및 컨트롤러 */
+.game-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.game-title {
+  font-family: var(--font-title);
+  font-size: 2.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 0.8rem 0;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.game-subtitle {
+  color: #64748b;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0 0 1.5rem 0;
+}
+
+.start-intro {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #3730a3;
+  margin: 0.5rem auto 2.5rem auto;
+  line-height: 1.5;
+  background: linear-gradient(135deg, #e0e7ff 0%, #e0f2fe 100%);
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  display: inline-block;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 0.8rem 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  box-sizing: border-box;
+}
+
+.status-item {
+  font-weight: 700;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-value {
+  color: var(--accent-color);
+  font-size: 1.2rem;
+}
+
+/* 버튼 스타일 */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+}
+
+.btn-outline {
+  background: white;
+  border: 2px solid #e2e8f0;
+  color: #475569;
+}
+
+.btn-outline:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.btn-icon {
+  background: white;
+  border: 1px solid #e2e8f0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #475569;
+  font-size: 1.2rem;
+}
+
+.btn-icon:hover {
+  background: #f1f5f9;
+  transform: scale(1.05);
+}
+
+/* 시작 화면 & 결과 화면 */
+.card-panel {
+  background: white;
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  box-sizing: border-box;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.start-illust {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+}
+
+/* 랭킹 섹션 */
+.ranking-section {
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.ranking-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ranking-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ranking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #f8fafc;
+  font-size: 0.95rem;
+  border-radius: 8px;
+}
+
+.ranking-item:nth-child(even) {
+  background: #f8fafc;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 0.8rem;
+  margin-right: 0.8rem;
+}
+
+.rank-1 { background: #fef08a; color: #854d0e; }
+.rank-2 { background: #e2e8f0; color: #475569; }
+.rank-3 { background: #ffedd5; color: #9a3412; }
+.rank-other { background: #f1f5f9; color: #64748b; }
+
+.rank-name {
+  color: #334155;
+  font-weight: 600;
+  flex-grow: 1;
+}
+
+.rank-attempts {
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+/* 닉네임 입력 폼 */
+.nickname-form {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.nickname-input {
+  width: 100%;
+  max-width: 300px;
+  padding: 0.8rem 1rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.nickname-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+/* 게임 보드 */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 2rem;
+  perspective: 1000px;
+}
+
+/* 카드 컨테이너 & 3D 셋업 */
+.card-container {
+  aspect-ratio: 3 / 4;
+  cursor: pointer;
+  perspective: 1000px;
+  border-radius: 16px;
+  transition: transform 0.2s;
+}
+
+.card-container:hover {
+  transform: scale(1.03);
+}
+
+/* 비활성화된 동일 카드 유형 클릭 무시할 때 시각적 피드백 */
+.card-container.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+  transform-style: preserve-3d;
+  border-radius: 16px;
+}
+
+/* 카드 상태별 3D 회전 */
+.card-container.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0.8rem;
+  box-sizing: border-box;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  border: 3px solid white;
+}
+
+/* 카드 뒷면 (기본 상태) */
+.card-back {
+  background: white;
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+
+/* 카드 앞면 (뒤집혔을 때) */
+.card-front {
+  background: white;
+  transform: rotateY(180deg);
+  font-weight: 700;
+  word-break: keep-all;
+  overflow: hidden;
+}
+
+/* 카드 타입별 스타일 지정 (뒷면 및 앞면 구분) */
+/* 1. 단어 카드 (파란 계열) */
+.card-word .card-back {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  color: white;
+  border-color: #93c5fd;
+}
+.card-word .card-front {
+  border-color: #3b82f6;
+  color: #1e3a8a;
+  font-size: 1.35rem;
+}
+
+/* 2. 의미 카드 (초록 계열) */
+.card-meaning .card-back {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  color: white;
+  border-color: #6ee7b7;
+}
+.card-meaning .card-front {
+  border-color: #10b981;
+  color: #064e3b;
+  font-size: clamp(0.78rem, 1.8vw, 0.9rem);
+  line-height: 1.35;
+  padding: 0.4rem;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 카드 뒷면 라벨 장식 */
+.card-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+
+.card-icon {
+  font-size: 1.8rem;
+}
+
+/* 정답/오답 애니메이션 클래스 */
+/* 정답 시: 긍정적인 반짝임 후 페이드 아웃 */
+.card-container.correct {
+  animation: correctPulse 0.8s forwards;
+  pointer-events: none;
+}
+
+/* 오답 시: 좌우 흔들기 */
+.card-container.incorrect {
+  animation: shake 0.6s ease-in-out;
+}
+
+/* 카드 매칭 완료되어 숨겨진 상태 */
+.card-container.matched {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0);
+  transition: all 0.6s ease;
+}
+
+/* 키프레임 애니메이션 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes correctPulse {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.08); filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.6)); }
+  100% { transform: scale(0.9); opacity: 0.2; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%, 45%, 75% { transform: translateX(-6px); }
+  30%, 60%, 90% { transform: translateX(6px); }
+}
+
+/* 반응형 모바일/노트북 레이아웃 */
+@media (max-width: 768px) {
+  .game-title {
+    font-size: 2.2rem;
+  }
+  
+  .game-board {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+  }
+  
+  .card-container {
+    border-radius: 12px;
+  }
+  
+  .card-front, .card-back {
+    border-radius: 12px;
+    border-width: 2px;
+    padding: 0.5rem;
+  }
+  
+  .card-word .card-front {
+    font-size: 1.15rem;
+  }
+  
+  .card-meaning .card-front {
+    font-size: clamp(0.68rem, 1.8vw, 0.78rem);
+    line-height: 1.25;
+    padding: 0.3rem;
+    overflow-wrap: anywhere;
+  }
+  
+  .card-icon {
+    font-size: 1.4rem;
+  }
+  
+  .card-label {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.4rem;
+  }
+  
+  .status-bar {
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+  }
+  
+  .card-panel {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-title {
+    font-size: 1.8rem;
+  }
+  
+  .game-board {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+  }
+  
+  .card-front, .card-back {
+    padding: 0.3rem;
+  }
+  
+  .card-word .card-front {
+    font-size: 1rem;
+  }
+  
+  .card-meaning .card-front {
+    font-size: clamp(0.58rem, 1.8vw, 0.68rem);
+    line-height: 1.15;
+    padding: 0.15rem;
+    overflow-wrap: anywhere;
+  }
+  
+  .card-icon {
+    font-size: 1.1rem;
+  }
+  
+  .card-label {
+    font-size: 0.6rem;
+  }
+}
